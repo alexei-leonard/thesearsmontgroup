@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Noto_Serif_JP } from "next/font/google";
 import { ArchiveProvider } from "@/lib/store";
 import "./globals.css";
@@ -30,6 +30,15 @@ export const metadata: Metadata = {
   },
   description:
     "Independent research notes, napkin math, and public-record software terminals built under The Searsmont Group.",
+  other: {
+    "color-scheme": "only light",
+    "darkreader-lock": "true",
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#F2EFE9",
 };
 
 export default function RootLayout({
@@ -41,6 +50,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} ${ibmPlexMono.variable} ${notoSerifJp.variable}`}
+      style={{ colorScheme: "only light" }}
     >
       <body className="font-sans bg-paper text-ink min-h-screen antialiased selection:bg-swatch-orange selection:text-vellum">
         <div className="paper-grain" aria-hidden="true" />

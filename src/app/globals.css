@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: only light;
   --paper: #f2efe9;
   --vellum: #f8f6f1;
   --ink: #151615;
@@ -13,6 +14,7 @@
 
 @layer base {
   html {
+    color-scheme: only light;
     background-color: var(--paper);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
