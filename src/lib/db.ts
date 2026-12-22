@@ -52,7 +52,7 @@ export async function ensureSchema(): Promise<void> {
           CHECK (category IN ('math', 'systems', 'diagnostics', 'note')),
         swatch TEXT NOT NULL DEFAULT 'orange'
           CHECK (swatch IN ('orange', 'smoke', 'vermilion', 'slate', 'ochre')),
-        numeral_script TEXT NOT NULL DEFAULT 'braille_dots',
+        numeral_script TEXT NOT NULL DEFAULT 'hex_binary',
         status TEXT NOT NULL DEFAULT 'draft'
           CHECK (status IN ('draft', 'published')),
         hero_image_url TEXT NOT NULL DEFAULT '',
@@ -186,7 +186,7 @@ function mapNoteRow(r: NoteRow): FieldNote {
     bodyMd: r.body_md,
     category: r.category as NoteCategory,
     swatch: r.swatch as SwatchKey,
-    numeralScript: (r.numeral_script || "braille_dots") as NumeralScript,
+    numeralScript: "hex_binary",
     status: r.status as NoteStatus,
     heroImageUrl: r.hero_image_url || "",
     publishedAt: toIsoDate(r.published_at),

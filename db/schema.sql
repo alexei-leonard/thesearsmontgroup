@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS notes (
     CHECK (category IN ('math', 'systems', 'diagnostics', 'note')),
   swatch TEXT NOT NULL DEFAULT 'orange'
     CHECK (swatch IN ('orange', 'smoke', 'vermilion', 'slate', 'ochre')),
-  numeral_script TEXT NOT NULL DEFAULT 'braille_dots',
+  numeral_script TEXT NOT NULL DEFAULT 'hex_binary',
   status TEXT NOT NULL DEFAULT 'draft'
     CHECK (status IN ('draft', 'published')),
   hero_image_url TEXT NOT NULL DEFAULT '',

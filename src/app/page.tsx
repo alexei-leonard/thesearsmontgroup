@@ -112,15 +112,14 @@ export default function HomePage() {
                   />
 
                   {/* Issue Number + Exotic Glyph + Date */}
-                  <div className="md:col-span-3 md:pl-3 flex items-center md:flex-col md:items-start gap-3 md:gap-1 font-mono tabular">
-                    <div className="flex items-center gap-2.5">
+                  <div className="md:col-span-3 md:pl-3 flex items-center md:flex-col md:items-start gap-3 md:gap-2.5 font-mono tabular">
+                    <div className="flex items-center gap-2.5 min-h-[34px]">
                       <span
                         className="md:hidden w-2 h-2 rounded-[2px] inline-block self-center"
                         style={{ backgroundColor: swatch.hex }}
                       />
                       <ExoticNumeral
                         issueNumber={note.issueNumber}
-                        script={note.numeralScript ?? "braille_dots"}
                         variant="ledger"
                         color="#151615"
                       />
@@ -128,7 +127,7 @@ export default function HomePage() {
                         NO. {formatIssueNumber(note.issueNumber, 3)}
                       </span>
                     </div>
-                    <span className="text-[11px] text-graphite">
+                    <span className="text-[11px] text-graphite leading-none">
                       {formatArchivalDate(note.publishedAt)}
                     </span>
                   </div>

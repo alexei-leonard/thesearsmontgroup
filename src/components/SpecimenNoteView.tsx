@@ -1,20 +1,18 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   CATEGORIES,
-  NUMERAL_SCRIPTS,
-  NUMERAL_SCRIPT_LIST,
   SWATCHES,
   estimateReadingTime,
   formatArchivalDate,
   formatIssueNumber,
   toKanjiIssue,
 } from "@/lib/swatches";
-import { ExoticNumeral } from "@/components/ExoticNumeral";
-import type { FieldNote, NumeralScript } from "@/lib/types";
+import { ExoticNumeral, formatHexIssue } from "@/components/ExoticNumeral";
+import type { FieldNote } from "@/lib/types";
 
 interface SpecimenNoteViewProps {
   note: FieldNote;
@@ -22,20 +20,11 @@ interface SpecimenNoteViewProps {
 }
 
 export function SpecimenNoteView({ note, compact = false }: SpecimenNoteViewProps) {
-  const [activeScript, setActiveScript] = useState<NumeralScript>(
-    note.numeralScript ?? "braille_dots"
-  );
-
-  useEffect(() => {
-    setActiveScript(note.numeralScript ?? "braille_dots");
-  }, [note.id, note.numeralScript]);
-
   const swatch = SWATCHES[note.swatch] ?? SWATCHES.orange;
   const cat = CATEGORIES[note.category] ?? CATEGORIES.note;
-  const scriptSpec =
-    NUMERAL_SCRIPTS[activeScript] ?? NUMERAL_SCRIPTS.braille_dots;
   const issueTwoDigit = formatIssueNumber(note.issueNumber, 2);
   const issueThreeDigit = formatIssueNumber(note.issueNumber, 3);
+  const hexCode = formatHexIssue(note.issueNumber);
   const kanjiIssue = toKanjiIssue(note.issueNumber);
   const readMins = estimateReadingTime(note.bodyMd);
 
@@ -111,15 +100,10 @@ export function SpecimenNoteView({ note, compact = false }: SpecimenNoteViewProp
 
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none select-none shrink-0 ${
-                    scriptSpec.mode === "svg"
-                      ? "translate-y-1 sm:translate-y-1.5"
-                      : "translate-y-2 sm:translate-y-3"
-                  }`}
+                  className="pointer-events-none select-none shrink-0 translate-y-1 sm:translate-y-1.5"
                 >
                   <ExoticNumeral
                     issueNumber={note.issueNumber}
-                    script={activeScript}
                     variant={compact ? "horizon-compact" : "horizon"}
                     color={swatch.numeralColor}
                   />
@@ -285,36 +269,17 @@ export function SpecimenNoteView({ note, compact = false }: SpecimenNoteViewProp
                   </span>
                 </div>
 
-                {/* Visitor Easter Egg: Live Numeral Script Switcher */}
-                <div className="pt-4 border-t border-ink/12 space-y-2">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-graphite">
-                    Decode / Script
+                {/* Quiet Base-16 Hardware Telemetry Spec */}
+                <div className="pt-4 border-t border-ink/12 space-y-1.5 font-mono text-[10px] text-graphite tabular">
+                  <p className="text-[9px] uppercase tracking-[0.14em] text-ink/70">
+                    Base-16 Telemetry
                   </p>
-                  <div className="flex flex-col gap-1">
-                    {NUMERAL_SCRIPT_LIST.map((s) => {
-                      const active = s.key === activeScript;
-                      return (
-                        <button
-                          key={s.key}
-                          type="button"
-                          onClick={() => setActiveScript(s.key)}
-                          className={`text-left px-2 py-1 font-mono text-[10px] flex items-center justify-between border transition-colors rounded-[6px] ${
-                            active
-                              ? "border-ink bg-ink text-paper"
-                              : "border-transparent text-graphite hover:border-ink/20 hover:text-ink"
-                          }`}
-                        >
-                          <span>{s.label}</span>
-                          <ExoticNumeral
-                            issueNumber={note.issueNumber}
-                            script={s.key}
-                            variant="chip"
-                            color="currentColor"
-                          />
-                        </button>
-                      );
-                    })}
-                  </div>
+                  <p className="text-ink font-medium">
+                    {hexCode} = NO. {issueThreeDigit}
+                  </p>
+                  <p className="text-[9px] leading-relaxed opacity-75">
+                    8-bit matrix · row 1 (16¹) / row 2 (16⁰)
+                  </p>
                 </div>
               </div>
             </aside>

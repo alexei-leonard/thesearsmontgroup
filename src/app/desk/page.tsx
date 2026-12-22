@@ -18,11 +18,9 @@ import {
 } from "lucide-react";
 import { SiteShell } from "@/components/SiteShell";
 import { SpecimenNoteView } from "@/components/SpecimenNoteView";
-import { ExoticNumeral } from "@/components/ExoticNumeral";
 import { useArchive } from "@/lib/store";
 import {
   CATEGORY_LIST,
-  NUMERAL_SCRIPT_LIST,
   SWATCHES,
   SWATCH_LIST,
   formatArchivalDate,
@@ -186,7 +184,7 @@ export default function DeskPage() {
       bodyMd: "",
       category: "note",
       swatch: "orange",
-      numeralScript: "braille_dots",
+      numeralScript: "hex_binary",
       status: "draft",
       publishedAt: todayIso(),
       updatedAt: new Date().toISOString(),
@@ -744,45 +742,6 @@ export default function DeskPage() {
                               );
                             })}
                           </div>
-                        </div>
-                      </div>
-
-                      {/* Per-Note Exotic Numeral Script Picker */}
-                      <div className="pb-5 border-b border-ink/12">
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-graphite mb-2">
-                          Per-Note Issue Numeral Stamp
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                          {NUMERAL_SCRIPT_LIST.map((s) => {
-                            const active =
-                              (draftNote.numeralScript ?? "braille_dots") ===
-                              s.key;
-                            return (
-                              <button
-                                key={s.key}
-                                type="button"
-                                onClick={() =>
-                                  setDraftNote({
-                                    ...draftNote,
-                                    numeralScript: s.key,
-                                  })
-                                }
-                                className={`px-2.5 py-1.5 border font-mono text-[10px] inline-flex items-center gap-2 transition-all rounded-[8px] ${
-                                  active
-                                    ? "border-ink bg-ink text-paper"
-                                    : "border-ink/15 bg-paper/50 text-graphite hover:border-ink/50 hover:text-ink"
-                                }`}
-                              >
-                                <span>{s.label}</span>
-                                <ExoticNumeral
-                                  issueNumber={draftNote.issueNumber}
-                                  script={s.key}
-                                  variant="chip"
-                                  color="currentColor"
-                                />
-                              </button>
-                            );
-                          })}
                         </div>
                       </div>
 

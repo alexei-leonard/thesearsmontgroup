@@ -64,7 +64,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     localBypass: true,
   });
   const [numeralScript, setNumeralScriptState] =
-    useState<NumeralScript>("braille_dots");
+    useState<NumeralScript>("hex_binary");
   const [hydrated, setHydrated] = useState(false);
 
   const loadLocalFallback = useCallback(() => {
@@ -76,7 +76,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
           const normalized = parsed.map((n, i) => ({
             ...SEED_NOTES[Math.min(i, SEED_NOTES.length - 1)],
             ...n,
-            numeralScript: n.numeralScript ?? "braille_dots",
+            numeralScript: "hex_binary",
           })) as FieldNote[];
           setNotes(normalized);
         }

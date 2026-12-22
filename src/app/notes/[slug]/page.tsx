@@ -44,6 +44,7 @@ export default function NoteDetailPage() {
   return (
     <SiteShell
       fullBleedTop
+      disableFrost
       railJp={`${toKanjiIssue(note.issueNumber)}・観察記録`}
       railCode={`TSG // NOTE ${formatIssueNumber(note.issueNumber, 3)}`}
     >

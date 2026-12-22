@@ -1,21 +1,6 @@
 export type SwatchKey = "orange" | "smoke" | "vermilion" | "slate" | "ochre";
 
-export type NumeralScript =
-  | "braille_tri"
-  | "braille_hex"
-  | "braille_dots"
-  | "hex_binary"
-  | "base12_dots"
-  | "myanmar"
-  | "telugu"
-  | "arabic_ruqaa"
-  | "arabic_lateef"
-  | "devanagari"
-  | "persian"
-  | "urdu"
-  | "khmer"
-  | "thai"
-  | "latin";
+export type NumeralScript = "hex_binary";
 
 export type NoteCategory = "math" | "systems" | "diagnostics" | "note";
 
