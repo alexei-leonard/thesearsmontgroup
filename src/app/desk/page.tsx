@@ -112,6 +112,7 @@ export default function DeskPage() {
   const [editorView, setEditorView] = useState<EditorView>("write");
   const [saving, setSaving] = useState(false);
   const [passphrase, setPassphrase] = useState("");
+  const [totpCode, setTotpCode] = useState("");
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loggingIn, setLoggingIn] = useState(false);
   const [toast, setToast] = useState<{
@@ -157,13 +158,14 @@ export default function DeskPage() {
     e.preventDefault();
     setLoginError(null);
     setLoggingIn(true);
-    const result = await loginDesk(passphrase);
+    const result = await loginDesk(passphrase, totpCode);
     setLoggingIn(false);
     if (!result.ok) {
-      setLoginError(result.error || "Invalid passphrase.");
+      setLoginError(result.error || "Invalid passphrase or authenticator code.");
       return;
     }
     setPassphrase("");
+    setTotpCode("");
   };
 
   // --- Note Actions ---
@@ -379,7 +381,8 @@ export default function DeskPage() {
                   Unlock Publishing Desk
                 </h1>
                 <p className="mt-1.5 text-[13.5px] text-graphite leading-relaxed">
-                  Sign in once to stay unlocked for 30 days on this browser.
+                  Two-factor authentication required. Session stays active for 7
+                  days on this browser.
                 </p>
               </div>
 
@@ -391,12 +394,35 @@ export default function DeskPage() {
                   type="password"
                   required
                   autoFocus
+                  autoComplete="current-password"
                   value={passphrase}
                   onChange={(e) => setPassphrase(e.target.value)}
                   placeholder="Enter your desk passphrase"
                   className="w-full rounded-[10px] bg-paper border border-ink/20 px-3.5 py-2.5 font-mono text-sm text-ink focus:outline-none focus:border-ink"
                 />
               </div>
+
+              {session.mfaRequired && (
+                <div>
+                  <label className="block font-mono text-[10px] uppercase tracking-[0.14em] text-graphite mb-1.5">
+                    Authenticator Code (6 Digits)
+                  </label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]{6}"
+                    maxLength={6}
+                    required
+                    autoComplete="one-time-code"
+                    value={totpCode}
+                    onChange={(e) =>
+                      setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                    }
+                    placeholder="000000"
+                    className="w-full rounded-[10px] bg-paper border border-ink/20 px-3.5 py-2.5 font-mono text-base tracking-[0.35em] tabular text-ink focus:outline-none focus:border-ink"
+                  />
+                </div>
+              )}
 
               {loginError && (
                 <p className="font-mono text-xs text-swatch-vermilion">

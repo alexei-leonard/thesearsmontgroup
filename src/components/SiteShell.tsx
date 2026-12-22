@@ -77,17 +77,6 @@ export function SiteShell({
                 </Link>
               );
             })}
-
-            <Link
-              href="/desk"
-              className={`ml-1 sm:ml-2 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] border transition-colors rounded-[2px] ${
-                pathname.startsWith("/desk")
-                  ? "bg-ink text-paper border-ink"
-                  : "border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-paper"
-              }`}
-            >
-              Desk
-            </Link>
           </nav>
         </div>
       </header>

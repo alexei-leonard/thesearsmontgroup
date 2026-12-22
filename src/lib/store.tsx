@@ -21,6 +21,7 @@ export interface SessionState {
   checked: boolean;
   authenticated: boolean;
   authConfigured: boolean;
+  mfaRequired: boolean;
   dbConfigured: boolean;
   localBypass: boolean;
 }
@@ -40,7 +41,7 @@ interface ArchiveContextValue {
   setNumeralScript: (script: NumeralScript) => void;
   hydrated: boolean;
   refreshArchive: (includeDrafts?: boolean) => Promise<void>;
-  loginDesk: (password: string) => Promise<ActionResult>;
+  loginDesk: (password: string, totpCode: string) => Promise<ActionResult>;
   logoutDesk: () => Promise<void>;
   saveNote: (note: FieldNote) => Promise<ActionResult>;
   deleteNote: (id: string) => Promise<ActionResult>;
@@ -60,6 +61,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     checked: false,
     authenticated: false,
     authConfigured: false,
+    mfaRequired: true,
     dbConfigured: false,
     localBypass: true,
   });
@@ -106,6 +108,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
         const sessData = (await sessRes.json()) as {
           authenticated: boolean;
           authConfigured: boolean;
+          mfaRequired?: boolean;
           dbConfigured: boolean;
           localBypass: boolean;
         };
@@ -114,6 +117,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
           checked: true,
           authenticated: Boolean(sessData.authenticated),
           authConfigured: Boolean(sessData.authConfigured),
+          mfaRequired: sessData.mfaRequired ?? true,
           dbConfigured: Boolean(sessData.dbConfigured),
           localBypass: Boolean(sessData.localBypass),
         });
@@ -181,12 +185,15 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const loginDesk = async (password: string): Promise<ActionResult> => {
+  const loginDesk = async (
+    password: string,
+    totpCode: string
+  ): Promise<ActionResult> => {
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ password, totpCode }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok) {
