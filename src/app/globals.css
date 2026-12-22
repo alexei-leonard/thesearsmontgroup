@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f2efe9;
+  --vellum: #f8f6f1;
+  --ink: #151615;
+  --graphite: #5a5c58;
+  --rule: rgba(21, 22, 21, 0.14);
+  --rule-strong: #151615;
+}
+
+@layer base {
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #ea5b25;
+    color: #f8f6f1;
+  }
+}
+
+/* Tactile cotton-stock paper grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Quiet vertical Japanese tategaki rail */
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.vertical-latin {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Tabular numeric precision for dates, catalog codes, and math tables */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Archival editorial prose — Leica M3 & Typewriter strip rhythm */
+.specimen-prose {
+  font-size: 1.04rem;
+  line-height: 1.78;
+  color: #1b1c1a;
+}
+
+.specimen-prose > * + * {
+  margin-top: 1.35rem;
+}
+
+.specimen-prose h2 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+  color: #151615;
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(21, 22, 21, 0.16);
+}
+
+.specimen-prose h3 {
+  font-size: 1.08rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #151615;
+  margin-top: 2rem;
+}
+
+.specimen-prose p {
+  text-wrap: pretty;
+}
+
+.specimen-prose strong {
+  font-weight: 600;
+  color: #111211;
+}
+
+.specimen-prose em {
+  font-style: italic;
+}
+
+.specimen-prose a {
+  color: #151615;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(21, 22, 21, 0.4);
+  transition: text-decoration-color 150ms ease, color 150ms ease;
+}
+
+.specimen-prose a:hover {
+  color: #ea5b25;
+  text-decoration-color: #ea5b25;
+}
+
+.specimen-prose blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 2px solid var(--note-accent, #ea5b25);
+  color: #363834;
+  font-size: 1.02rem;
+}
+
+.specimen-prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.specimen-prose ul li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-top: 0.55rem;
+}
+
+.specimen-prose ul li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--note-accent, #ea5b25);
+  font-family: var(--font-mono), monospace;
+}
+
+.specimen-prose ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.specimen-prose ol li {
+  margin-top: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.specimen-prose hr {
+  border: 0;
+  border-top: 1px solid rgba(21, 22, 21, 0.16);
+  margin: 2.5rem 0;
+}
+
+.specimen-prose code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.87em;
+  background: rgba(21, 22, 21, 0.06);
+  padding: 0.14rem 0.36rem;
+  border-radius: 2px;
+}
+
+.specimen-prose pre {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  background: #1a1b1a;
+  color: #edeae2;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 2px;
+}
+
+.specimen-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.specimen-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 2rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen-prose thead th {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  padding: 0.65rem 0.75rem 0.65rem 0;
+  border-bottom: 1.5px solid #151615;
+  color: #5a5c58;
+}
+
+.specimen-prose tbody td {
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-bottom: 1px solid rgba(21, 22, 21, 0.12);
+  vertical-align: top;
+}
+
+/* Subtle frosted vellum mask (Grundtvig's Church homage) */
+.frosted-vellum {
+  backdrop-filter: blur(18px) saturate(92%);
+  -webkit-backdrop-filter: blur(18px) saturate(92%);
+  background: rgba(242, 239, 233, 0.72);
+}
